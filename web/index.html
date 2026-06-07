@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <title>AI CCTV 모니터링</title>
+    <style>
+        body {
+            font-family: 'Malgun Gothic', sans-serif;
+            text-align: center;
+            background-color: #f4f4f9;
+            margin: 0;
+            padding: 20px;
+        }
+        h1 { 
+            color: #333; 
+            margin-bottom: 30px;
+        }
+        
+        /* Flexbox 레이아웃 적용 */
+        .main-layout {
+            display: flex;
+            justify-content: center;
+            align-items: flex-start; /* 위쪽 여백을 동일하게 맞춤 */
+            gap: 30px; /* 영상과 상태창 사이의 간격 */
+            max-width: 1300px;
+            margin: 0 auto;
+            flex-wrap: wrap; /* 화면이 좁아지면 아래로 내려가도록 설정 */
+        }
+
+        #video-container {
+            flex-shrink: 0;
+        }
+        #video {
+            border: 4px solid #444;
+            border-radius: 8px;
+            background-color: #000;
+            display: block;
+        }
+
+        #status-container {
+            flex: 1; /* 남은 공간을 차지하도록 설정 */
+            min-width: 450px;
+            max-width: 600px;
+            padding: 25px;
+            background: #fff;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+
+        #status {
+            font-size: 28px;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+        #alert-msg {
+            font-size: 22px;
+            font-weight: bold;
+            color: #d9534f;
+            margin-bottom: 20px;
+            min-height: 30px;
+        }
+        #llm-summary-box {
+            padding: 15px;
+            background-color: #f8f9fa;
+            border-radius: 8px;
+            text-align: left;
+            font-size: 16px;
+            color: #333;
+            line-height: 1.5;
+            min-height: 30px;
+            margin-bottom: 25px;
+            border: 1px solid #e9ecef;
+        }
+        
+        /* 신고 내역 리스트 디자인 */
+        #history-container {
+            text-align: left;
+            border-top: 2px solid #eee;
+            padding-top: 20px;
+        }
+        #history-container h3 {
+            margin: 0 0 15px 0;
+            font-size: 18px;
+            color: #444;
+        }
+        #history-list {
+            list-style-type: none;
+            padding: 0;
+            margin: 0;
+            max-height: 300px;
+            overflow-y: auto; 
+        }
+        #history-list li {
+            background-color: #fff;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            padding: 12px;
+            margin-bottom: 10px;
+            font-size: 14px;
+            line-height: 1.4;
+        }
+        .time-badge {
+            font-weight: bold;
+            color: #0056b3;
+            margin-right: 8px;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>AI CCTV 실시간 모니터링</h1>
+    
+    <div class="main-layout">
+        
+        <div id="video-container">
+            <img id="video" width="640" height="480" />
+        </div>
+
+        <div id="status-container">
+            <div id="status">서버 연결 대기 중...</div>
+            <div id="alert-msg"></div>
+            
+            <div id="llm-summary-box">
+                <strong>현재 상황:</strong> <span id="summary-text">특이사항 없음</span>
+            </div>
+
+            <div id="history-container">
+                <h3>📝 발생 이력 및 신고 내역</h3>
+                <ul id="history-list">
+                    <li id="empty-log">아직 기록된 내역이 없습니다.</li>
+                </ul>
+            </div>
+        </div>
+
+    </div>
+
+    <script src="app.js"></script>
+
+</body>
+</html>
