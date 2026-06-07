@@ -123,7 +123,8 @@ async def main():
     print(f"🚀 CCTV 서버 가동 중... (포트: 8765)")
 
     # 라즈베리 파이 스트림 연결
-    cap = cv2.VideoCapture(RPI_STREAM_URL)
+    # cap = cv2.VideoCapture(RPI_STREAM_URL)
+    cap = cv2.VideoCapture(0) # 테스트용 윈도우 웹캠
     normal_counter = 0
 
     while True:
